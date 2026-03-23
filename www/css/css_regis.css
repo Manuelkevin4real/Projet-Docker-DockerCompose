@@ -1,0 +1,52 @@
+/* Role Selector */
+.role-selector {
+    display: flex;
+    margin: 1.5rem 0;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--light-gray);
+}
+
+.role-btn {
+    flex: 1;
+    padding: 0.8rem;
+    background-color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.role-btn.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Form Row */
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+/* Form Text */
+.form-text {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--gray-color);
+}
+
+/* Checkbox */
+.form-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 0.5rem;
+}
+
+.form-group label[for="terms"] {
+    display: inline;
+    font-weight: normal;
+}

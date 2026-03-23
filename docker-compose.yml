@@ -1,0 +1,51 @@
+version: '3.9'
+
+services:
+
+  apache-php:
+    build: .
+    container_name: wampp_apache
+    ports:
+      - "8080:80"
+    volumes:
+      - ./www:/var/www/html
+    depends_on:
+      - mysql
+    networks:
+      - wammp_net
+
+  mysql:
+    image: mysql:8.0
+    container_name: wampp_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: isiprojet
+      MYSQL_USER: user
+      MYSQL_PASSWORD: root
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - wammp_net
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: wampp_phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - mysql
+    networks:
+      - wammp_net
+
+volumes:
+  mysql_data:
+
+networks:
+  wammp_net:
+    driver: bridge
